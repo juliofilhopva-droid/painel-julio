@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Julio — Sistema de Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0d;
+  --bg2: #191917;
+  --bg3: #222220;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0ede8;
+  --text2: #9b9890;
+  --text3: #5a5855;
+  --accent: #c9a96e;
+  --accent2: #e8c98a;
+  --red: #d95b5b;
+  --red-bg: rgba(217,91,91,0.12);
+  --orange: #d4874a;
+  --orange-bg: rgba(212,135,74,0.12);
+  --green: #6aab7a;
+  --green-bg: rgba(106,171,122,0.12);
+  --blue: #5b8fd9;
+  --blue-bg: rgba(91,143,217,0.12);
+  --purple: #9b7fd4;
+  --purple-bg: rgba(155,127,212,0.12);
+  --rose: #d47f9b;
+  --rose-bg: rgba(212,127,155,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,15,13,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  color: var(--accent);
+  margin-right: 32px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border: none;
+  background: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-tab:hover { color: var(--text); background: var(--bg3); }
+.nav-tab.active { color: var(--accent2); background: rgba(201,169,110,0.12); }
+.nav-tab .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: 0.5;
+}
+.nav-tab.active .dot { opacity: 1; }
+
+.nav-date {
+  font-size: 12px;
+  color: var(--text3);
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
+/* MAIN */
+.main { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* SECTION */
+.section { display: none; }
+.section.active { display: block; }
+
+/* HERO */
+.hero {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.stat {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat-val { font-size: 24px; font-weight: 600; margin-bottom: 2px; }
+.stat-lbl { font-size: 11px; color: var(--text3); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* GRID 2 cols */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* CARD */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.card-title { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+.card-count { font-size: 11px; color: var(--text3); }
+.card-body { padding: 12px 16px; }
+
+/* ITEM */
+.item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item.done .item-name { text-decoration: line-through; color: var(--text3); }
+.item-check {
+  width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px;
+  cursor: pointer; accent-color: var(--accent);
+}
+.item-body { flex: 1; }
+.item-name { font-size: 13px; color: var(--text); line-height: 1.4; }
+.item-obs { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.item-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+.tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 2px 7px; border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* SECTION LABEL */
+.slabel {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text3);
+  margin: 20px 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.slabel::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* FULL WIDTH CARD */
+.card-full { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+.card-full .card-header { cursor: pointer; }
+.card-full .card-body { display: none; }
+.card-full.open .card-body { display: block; }
+.chevron { font-size: 14px; color: var(--text3); transition: transform 0.2s; }
+.card-full.open .chevron { transform: rotate(180deg); }
+
+/* BADGE STATUS */
+.badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+  padding: 3px 9px; border-radius: 20px; text-transform: uppercase;
+}
+
+/* STEP */
+.step { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.step-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.step-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* DIVIDA */
+.divida {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.divida-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.divida-nome { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+.divida-val { font-size: 14px; font-weight: 700; }
+.divida-obs { font-size: 11px; color: var(--text3); line-height: 1.5; }
+
+/* ORC */
+.orc-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.orc-row:last-child { border-bottom: none; font-weight: 600; }
+.orc-label { color: var(--text2); }
+
+/* INPUT */
+.add-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.add-row input, .add-row select {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; padding: 8px 12px; outline: none;
+}
+.add-row input { flex: 1; }
+.add-row input:focus, .add-row select:focus { border-color: var(--accent); }
+.add-row select option { background: var(--bg3); }
+.btn {
+  background: var(--accent); color: #0f0f0d; border: none;
+  border-radius: 8px; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; padding: 8px 16px;
+  cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.btn:hover { background: var(--accent2); }
+.btn-ghost {
+  background: var(--bg3); color: var(--text2); border: 1px solid var(--border2);
+  border-radius: 8px; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; padding: 8px 16px; cursor: pointer;
+  transition: all 0.15s; white-space: nowrap;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+
+/* PROGRESS */
+.prog-bar { height: 4px; background: var(--bg3); border-radius: 2px; margin-top: 12px; }
+.prog-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.4s; }
+
+/* EMPREENDER */
+.frente-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+}
+.frente-header {
+  padding: 14px 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+}
+.frente-body { padding: 16px; border-top: 1px solid var(--border); display: none; }
+.frente-card.open .frente-body { display: block; }
+
+.check-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 10px; background: var(--bg3); border-radius: 8px; margin-bottom: 6px;
+}
+.check-item.done { opacity: 0.4; }
+.check-item.done .check-label { text-decoration: line-through; }
+.check-label { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+.check-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* OVERVIEW */
+.overview-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px; margin-bottom: 24px;
+}
+.ov-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; cursor: pointer; transition: border-color 0.15s;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.ov-card:hover { border-color: var(--border2); }
+.ov-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.ov-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.ov-sub { font-size: 12px; color: var(--text3); }
+.ov-prog { margin-top: 10px; }
+.ov-prog-bar { height: 3px; background: var(--bg3); border-radius: 2px; }
+.ov-prog-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.ov-prog-lbl { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+.urgentes {
+  background: rgba(217,91,91,0.08);
+  border: 1px solid rgba(217,91,91,0.2);
+  border-radius: 12px; padding: 16px; margin-bottom: 20px;
+}
+.urgentes-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.urgentes-title::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.urg-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(217,91,91,0.15);
+  font-size: 13px;
+}
+.urg-item:last-child { border-bottom: none; }
+.urg-area { font-size: 10px; font-weight: 600; color: var(--text3); min-width: 80px; text-transform: uppercase; }
+.urg-nome { flex: 1; color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Julio — Sistema</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('overview')"><span class="dot"></span>Visão geral</button>
+    <button class="nav-tab" onclick="showTab('compras')"><span class="dot"></span>Compras</button>
+    <button class="nav-tab" onclick="showTab('tarefas')"><span class="dot"></span>Tarefas</button>
+    <button class="nav-tab" onclick="showTab('empreender')"><span class="dot"></span>Empreender</button>
+    <button class="nav-tab" onclick="showTab('financas')"><span class="dot"></span>Finanças</button>
+  </div>
+  <div class="nav-date" id="nav-date"></div>
+</nav>
+
+<div class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<div class="section active" id="s-overview">
+  <div class="hero">
+    <div class="hero-eyebrow">Sistema de vida</div>
+    <div class="hero-title">Bom dia, <em>Julio.</em></div>
+    <div class="hero-sub">Aqui está tudo que importa, organizado. Um lugar só.</div>
+  </div>
+
+  <div class="urgentes">
+    <div class="urgentes-title">Atenção imediata</div>
+    <div class="urg-item"><span class="urg-area">Finanças</span><span class="urg-nome">Renegociar Mercado Pago — app aberto agora</span></div>
+    <div class="urg-item"><span class="urg-area">Finanças</span><span class="urg-nome">Renegociar Nubank cartão — app aberto agora</span></div>
+    <div class="urg-item"><span class="urg-area">Finanças</span><span class="urg-nome">13º chega ~dia 20 — definir destino antes</span></div>
+    <div class="urg-item"><span class="urg-area">Tarefas</span><span class="urg-nome">Verificar transferência do Uno — risco de multa</span></div>
+    <div class="urg-item"><span class="urg-area">Tarefas</span><span class="urg-nome">Verificar dívida ativa do pai</span></div>
+    <div class="urg-item"><span class="urg-area">Tarefas</span><span class="urg-nome">Vacinar cães e gatos</span></div>
+    <div class="urg-item"><span class="urg-area">Tarefas</span><span class="urg-nome">Levar Amy na consulta</span></div>
+  </div>
+
+  <div class="overview-grid" id="ov-grid"></div>
+
+  <div class="slabel">Próximo marco</div>
+  <div class="card">
+    <div class="card-body" style="padding:16px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(201,169,110,0.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px">📅</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--text)">13º salário — 1ª parcela</div>
+          <div style="font-size:12px;color:var(--text3)">Previsto ~dia 20 de junho de 2026</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-top:10px;line-height:1.6">Esta é a principal munição do plano financeiro. Antes de o dinheiro chegar, já decida: quais dívidas atacar, quanto guardar de reserva, quanto para compras de necessidade.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPRAS ===== -->
+<div class="section" id="s-compras">
+  <div class="hero">
+    <div class="hero-eyebrow">Área 1</div>
+    <div class="hero-title"><em>Compras</em> e desejos</div>
+    <div class="hero-sub">Separadas por prioridade real — necessidade, importante ou desejo.</div>
+  </div>
+
+  <div id="compras-stats" class="stats"></div>
+  <div class="add-row">
+    <input type="text" id="c-inp" placeholder="Novo item...">
+    <select id="c-prio">
+      <option value="necessidade">Necessidade</option>
+      <option value="importante">Importante</option>
+      <option value="desejo">Desejo</option>
+    </select>
+    <select id="c-cat">
+      <option value="familia">Família</option>
+      <option value="casa">Casa</option>
+      <option value="veiculo">Veículo</option>
+      <option value="hobby">Hobby</option>
+      <option value="livro">Livro</option>
+    </select>
+    <button class="btn" onclick="addCompra()">+ Add</button>
+  </div>
+
+  <div id="compras-list"></div>
+</div>
+
+<!-- ===== TAREFAS ===== -->
+<div class="section" id="s-tarefas">
+  <div class="hero">
+    <div class="hero-eyebrow">Área 2</div>
+    <div class="hero-title"><em>Tarefas</em> domésticas</div>
+    <div class="hero-sub">Organizadas por prazo. O que não tem data, não acontece.</div>
+  </div>
+
+  <div id="tarefas-stats" class="stats"></div>
+  <div class="add-row">
+    <input type="text" id="t-inp" placeholder="Nova tarefa...">
+    <select id="t-prazo">
+      <option value="urgente">Urgente</option>
+      <option value="semana">Esta semana</option>
+      <option value="mes">Este mês</option>
+      <option value="quando_der">Quando der</option>
+    </select>
+    <select id="t-cat">
+      <option value="pets">Pets</option>
+      <option value="veiculo">Veículo</option>
+      <option value="casa">Casa</option>
+      <option value="familia">Família</option>
+      <option value="vender">Vender</option>
+      <option value="tech">Tech</option>
+    </select>
+    <button class="btn" onclick="addTarefa()">+ Add</button>
+  </div>
+
+  <div id="tarefas-list"></div>
+</div>
+
+<!-- ===== EMPREENDER ===== -->
+<div class="section" id="s-empreender">
+  <div class="hero">
+    <div class="hero-eyebrow">Área 3</div>
+    <div class="hero-title"><em>Empreendedorismo</em></div>
+    <div class="hero-sub">Loja de materiais elétricos, iluminação e ferramentas — fase zero. Três frentes simultâneas.</div>
+  </div>
+
+  <div class="slabel">Frente espiritual</div>
+  <div class="frente-card open" id="f-esp">
+    <div class="frente-header" onclick="toggleFrente('f-esp')">
+      <div class="card-icon" style="background:var(--rose-bg);color:var(--rose)">🙏</div>
+      <div style="flex:1">
+        <div class="card-title">Jejum, oração e direção</div>
+        <div style="font-size:12px;color:var(--text3)">Buscar confirmação e propósito antes de agir</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="frente-body" id="checks-esp"></div>
+  </div>
+
+  <div class="slabel">Frente de estudo</div>
+  <div class="frente-card" id="f-est">
+    <div class="frente-header" onclick="toggleFrente('f-est')">
+      <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">📚</div>
+      <div style="flex:1">
+        <div class="card-title">O que aprender antes de abrir</div>
+        <div style="font-size:12px;color:var(--text3)">Sebrae, MEI, mercado — tudo grátis primeiro</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="frente-body" id="checks-est"></div>
+  </div>
+
+  <div class="slabel">Frente prática</div>
+  <div class="frente-card" id="f-prat">
+    <div class="frente-header" onclick="toggleFrente('f-prat')">
+      <div class="card-icon" style="background:var(--green-bg);color:var(--green)">🛠️</div>
+      <div style="flex:1">
+        <div class="card-title">Primeiros passos concretos</div>
+        <div style="font-size:12px;color:var(--text3)">Sem gastar — usar o que você já conhece</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="frente-body" id="checks-prat"></div>
+  </div>
+
+  <div class="slabel">Contexto do projeto</div>
+  <div class="card">
+    <div class="card-body" style="padding:16px;font-size:13px;color:var(--text2);line-height:1.8">
+      <strong style="color:var(--text)">A vantagem que você já tem:</strong> você trabalha na Eletro Ativa. Conhece os produtos, os fornecedores, os preços, os clientes e o mercado de Campo Verde. Isso vale mais do que qualquer capital inicial.<br><br>
+      <strong style="color:var(--text)">Próximo passo mais importante:</strong> escreva em uma frase o propósito da loja além do lucro. Isso transforma sonho em projeto.
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINANÇAS ===== -->
+<div class="section" id="s-financas">
+  <div class="hero">
+    <div class="hero-eyebrow">Área 4</div>
+    <div class="hero-title"><em>Finanças</em> pessoais</div>
+    <div class="hero-sub">Fase de renegociação. Plano ativo — siga a ordem dos passos.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val" style="color:var(--red)">~R$ 104k</div><div class="stat-lbl">Total dívidas</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--orange)">~R$ 5k</div><div class="stat-lbl">VGBL resgatável</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">Dia 20</div><div class="stat-lbl">13º — 1ª parcela</div></div>
+  </div>
+
+  <div class="slabel">Mapa de dívidas</div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--red-bg);color:var(--red);width:30px;height:30px;font-size:14px">💳</div>
+      <div class="divida-nome">Mercado Pago — 9 empréstimos</div>
+      <div class="divida-val" style="color:var(--red)">R$ 32.444</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--red-bg);color:var(--red)">Em atraso</span>
+      <span class="badge" style="background:var(--orange-bg);color:var(--orange)">Renegociar agora</span>
+    </div>
+    <div class="divida-obs">App → Empréstimos → Renegociar todos juntos. Meta: até R$ 800/mês.</div>
+  </div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--red-bg);color:var(--red);width:30px;height:30px;font-size:14px">🏦</div>
+      <div class="divida-nome">Nubank — FGTS adiantado</div>
+      <div class="divida-val" style="color:var(--red)">R$ 50.000+</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--red-bg);color:var(--red)">Em atraso</span>
+      <span class="badge" style="background:var(--purple-bg);color:var(--purple)">Não aceitar proposta atual</span>
+    </div>
+    <div class="divida-obs">Proposta do app inviável — juros altos. Aguardar proposta com desconto melhor.</div>
+  </div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--red-bg);color:var(--red);width:30px;height:30px;font-size:14px">💳</div>
+      <div class="divida-nome">Nubank — cartão de crédito</div>
+      <div class="divida-val" style="color:var(--red)">R$ 3.000</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--red-bg);color:var(--red)">Em atraso</span>
+      <span class="badge" style="background:var(--orange-bg);color:var(--orange)">Renegociar agora</span>
+    </div>
+    <div class="divida-obs">App → fatura → Acordos → parcelamento 24x. Meta: até R$ 200/mês.</div>
+  </div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--orange-bg);color:var(--orange);width:30px;height:30px;font-size:14px">🏦</div>
+      <div class="divida-nome">Caixa — cheque especial</div>
+      <div class="divida-val" style="color:var(--orange)">R$ 13.000</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--orange-bg);color:var(--orange)">Aguarda 90 dias</span>
+    </div>
+    <div class="divida-obs">Exige 90 dias de inadimplência. Atacar com parte do 13º em agosto.</div>
+  </div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--orange-bg);color:var(--orange);width:30px;height:30px;font-size:14px">💳</div>
+      <div class="divida-nome">Caixa — cartão de crédito</div>
+      <div class="divida-val" style="color:var(--orange)">R$ 3.700</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--orange-bg);color:var(--orange)">Monitorando</span>
+    </div>
+    <div class="divida-obs">Avaliar junto com cheque especial na estratégia de agosto.</div>
+  </div>
+
+  <div class="divida">
+    <div class="divida-row">
+      <div class="card-icon" style="background:var(--bg3);color:var(--text3);width:30px;height:30px;font-size:14px">📄</div>
+      <div class="divida-nome">Consignado + outros</div>
+      <div class="divida-val" style="color:var(--text2)">R$ 2.600</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <span class="badge" style="background:var(--bg3);color:var(--text3)">Menores — depois</span>
+    </div>
+    <div class="divida-obs">Atacar após resolver as maiores renegociações.</div>
+  </div>
+
+  <div class="slabel">Plano de ação — ordem</div>
+
+  <div class="step">
+    <div class="step-num" style="background:var(--red-bg);color:var(--red)">1</div>
+    <div>
+      <div class="step-title">Agora — renegociar Mercado Pago</div>
+      <div class="step-desc">App aberto → 9 empréstimos → consolidar. Meta R$ 800/mês.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num" style="background:var(--red-bg);color:var(--red)">2</div>
+    <div>
+      <div class="step-title">Agora — renegociar Nubank cartão</div>
+      <div class="step-desc">App → Acordos → 24x. Meta R$ 200/mês.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num" style="background:var(--orange-bg);color:var(--orange)">3</div>
+    <div>
+      <div class="step-title">Dia 20 — 13º entra</div>
+      <div class="step-desc">Não dispersar. Decidir destino antes do dinheiro chegar. Fixos + reserva + ataque estratégico.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num" style="background:var(--blue-bg);color:var(--blue)">4</div>
+    <div>
+      <div class="step-title">Agosto — atacar Caixa</div>
+      <div class="step-desc">90 dias completados. Cheque especial + cartão elegíveis para renegociação.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Orçamento alvo pós-renegociação</div>
+  <div class="card">
+    <div class="card-body" style="padding:16px">
+      <div class="orc-row"><span class="orc-label">Renda total</span><span>R$ 12.300</span></div>
+      <div class="orc-row"><span class="orc-label">Dízimo</span><span style="color:var(--red)">- R$ 1.140</span></div>
+      <div class="orc-row"><span class="orc-label">Fixos essenciais</span><span style="color:var(--red)">- R$ 8.640</span></div>
+      <div class="orc-row"><span class="orc-label">Mercado Pago renegociado</span><span style="color:var(--orange)">- R$ 800</span></div>
+      <div class="orc-row"><span class="orc-label">Nubank cartão renegociado</span><span style="color:var(--orange)">- R$ 200</span></div>
+      <div class="orc-row"><span class="orc-label">Sobra mensal</span><span style="color:var(--green)">R$ 1.520</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ========================
+// DATA
+// ========================
+const COMPRAS_DEFAULT = [
+  {name:'Tela iPhone 11',prio:'necessidade',cat:'familia',done:false},
+  {name:'Caixa de descarga — mãe',prio:'necessidade',cat:'casa',done:false},
+  {name:'Tênis Julio',prio:'necessidade',cat:'familia',done:false},
+  {name:'Tênis Thays',prio:'necessidade',cat:'familia',done:false},
+  {name:'Tênis Arthur',prio:'necessidade',cat:'familia',done:false},
+  {name:'Tênis Rafaella',prio:'necessidade',cat:'familia',done:false},
+  {name:'Meias — família completa',prio:'necessidade',cat:'familia',done:false},
+  {name:'Roupas — família completa',prio:'necessidade',cat:'familia',done:false},
+  {name:'Toalhas de banho e rosto',prio:'necessidade',cat:'casa',done:false},
+  {name:'Roupa de cama casal',prio:'necessidade',cat:'casa',done:false},
+  {name:'Roupa de cama crianças',prio:'necessidade',cat:'casa',done:false},
+  {name:'Pano de chão',prio:'necessidade',cat:'casa',done:false},
+  {name:'Cortinas — sala, quarto crianças, cozinha',prio:'importante',cat:'casa',done:false},
+  {name:'Ar condicionado crianças',prio:'importante',cat:'casa',done:false},
+  {name:'Tela da TV',prio:'importante',cat:'casa',done:false},
+  {name:'Caixa de ferramentas — mãe',prio:'importante',cat:'casa',done:false},
+  {name:'Caixa de ferramentas — Julio',prio:'importante',cat:'casa',done:false},
+  {name:'Película do carro',prio:'importante',cat:'veiculo',done:false},
+  {name:'Tapetes do carro',prio:'importante',cat:'veiculo',done:false},
+  {name:'Estante de livros',prio:'importante',cat:'casa',done:false},
+  {name:'Lixadeira',prio:'importante',cat:'casa',done:false},
+  {name:'Umidificador de ar',prio:'importante',cat:'casa',done:false},
+  {name:'Livro: De 0 a 1',prio:'importante',cat:'livro',done:false},
+  {name:'Livro: Investidor Inteligente — Cerbasi',prio:'importante',cat:'livro',done:false},
+  {name:'Livro: Mentalidade — Dweck',prio:'importante',cat:'livro',done:false},
+  {name:'Home theater',prio:'desejo',cat:'hobby',done:false},
+  {name:'Máquina de solda',prio:'desejo',cat:'hobby',done:false},
+  {name:'Impressora 3D',prio:'desejo',cat:'hobby',done:false},
+  {name:'Caixa de som — célula',prio:'desejo',cat:'hobby',done:false},
+  {name:'Livros — série Terceiro Reich',prio:'desejo',cat:'livro',done:false},
+];
+
+const TAREFAS_DEFAULT = [
+  {name:'Vacinar cães',prazo:'urgente',cat:'pets',done:false,obs:'Saúde animal'},
+  {name:'Vacinar gatos',prazo:'urgente',cat:'pets',done:false,obs:'Saúde animal'},
+  {name:'Levar Amy na consulta',prazo:'urgente',cat:'pets',done:false,obs:''},
+  {name:'Verificar dívida ativa do pai',prazo:'urgente',cat:'familia',done:false,obs:'Pode ter prazo legal'},
+  {name:'Verificar transferência do Uno',prazo:'urgente',cat:'veiculo',done:false,obs:'Risco de multa no seu CPF'},
+  {name:'Verificar habilitação da mãe',prazo:'urgente',cat:'familia',done:false,obs:'Pode estar vencida'},
+  {name:'Rodízio de pneus',prazo:'semana',cat:'veiculo',done:false,obs:'Segurança'},
+  {name:'Colar velcro no porta-malas',prazo:'semana',cat:'veiculo',done:false,obs:'Rápido — 15 min'},
+  {name:'Lubrificar cadeados',prazo:'semana',cat:'casa',done:false,obs:'Rápido — 10 min'},
+  {name:'Levar calça na costureira',prazo:'semana',cat:'familia',done:false,obs:''},
+  {name:'Organizar cômodos para célula',prazo:'semana',cat:'casa',done:false,obs:'Verificar data da célula'},
+  {name:'Configurar iPhone 11',prazo:'semana',cat:'tech',done:false,obs:'Aguarda tela'},
+  {name:'Configurar iPhone 13',prazo:'semana',cat:'tech',done:false,obs:''},
+  {name:'Arrumar Air Fryer',prazo:'semana',cat:'casa',done:false,obs:''},
+  {name:'Remover tinta dos garfos de churrasco',prazo:'semana',cat:'casa',done:false,obs:'Segurança alimentar'},
+  {name:'Troca de tela da TV',prazo:'mes',cat:'casa',done:false,obs:'Depende da compra'},
+  {name:'Arrumar portas da casa',prazo:'mes',cat:'casa',done:false,obs:''},
+  {name:'Fazer portão para os cães',prazo:'mes',cat:'pets',done:false,obs:'DIY'},
+  {name:'Instalar câmeras',prazo:'mes',cat:'casa',done:false,obs:''},
+  {name:'Vender para-choque',prazo:'mes',cat:'vender',done:false,obs:'OLX / Marketplace'},
+  {name:'Vender kit celular',prazo:'mes',cat:'vender',done:false,obs:'Gera renda extra'},
+  {name:'Devocional financeiro',prazo:'mes',cat:'familia',done:false,obs:'Com a Thays'},
+  {name:'Castração do Polo',prazo:'quando_der',cat:'pets',done:false,obs:'Orçar primeiro'},
+  {name:'Fazer lanches',prazo:'quando_der',cat:'casa',done:false,obs:'Definir contexto'},
+  {name:'Programar curso de caligrafia',prazo:'quando_der',cat:'familia',done:false,obs:'Para quem?'},
+];
+
+const EMPREENDER_CHECKS = {
+  esp:[
+    {label:'Escrever o propósito da loja em uma frase',sub:'Além do lucro — missão e quem serve'},
+    {label:'Definir período de jejum e oração',sub:'Data de início e duração'},
+    {label:'Identificar 2 empreendedores para conversar',sub:'Igreja, família ou cidade'},
+  ],
+  est:[
+    {label:'Criar conta no Sebrae e explorar cursos gratuitos',sub:'sebrae.com.br'},
+    {label:'Ler "De 0 a 1" — Peter Thiel',sub:'Já está na lista de compras'},
+    {label:'Estudar MEI vs ME — diferenças e limites',sub:'gov.br/mei'},
+    {label:'Observar lacunas de mercado em Campo Verde',sub:'Com olhos de dono'},
+  ],
+  prat:[
+    {label:'Listar os 50 produtos que venderia',sub:'Baseado no que você conhece na Eletro Ativa'},
+    {label:'Pesquisar fornecedores e distribuidores',sub:''},
+    {label:'Calcular capital mínimo para abrir',sub:'Estoque + aluguel + CNPJ'},
+    {label:'Vender para-choque e kit celular',sub:'Reserva inicial para o negócio'},
+    {label:'Abrir MEI no gov.br',sub:'Quando tiver clareza da direção'},
+  ],
+};
+
+// ========================
+// STATE
+// ========================
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def.map((x,i)=>({...x,id:i})); }
+  catch(e){ return def.map((x,i)=>({...x,id:i})); }
+}
+function save(key, data){ try{ localStorage.setItem(key, JSON.stringify(data)); }catch(e){} }
+
+let compras = load('julio_compras', COMPRAS_DEFAULT);
+let tarefas = load('julio_tarefas', TAREFAS_DEFAULT);
+let empDone = JSON.parse(localStorage.getItem('julio_emp')||'{}');
+
+// ========================
+// CONFIG
+// ========================
+const CPRIO = {
+  necessidade:{label:'Necessidade',bg:'rgba(217,91,91,0.15)',tc:'#d95b5b'},
+  importante:{label:'Importante',bg:'rgba(212,135,74,0.15)',tc:'#d4874a'},
+  desejo:{label:'Desejo',bg:'rgba(106,171,122,0.15)',tc:'#6aab7a'},
+};
+const CCAT = {
+  familia:{label:'Família',bg:'rgba(155,127,212,0.15)',tc:'#9b7fd4'},
+  casa:{label:'Casa',bg:'rgba(91,143,217,0.15)',tc:'#5b8fd9'},
+  veiculo:{label:'Veículo',bg:'rgba(106,171,122,0.15)',tc:'#6aab7a'},
+  hobby:{label:'Hobby',bg:'rgba(212,127,155,0.15)',tc:'#d47f9b'},
+  livro:{label:'Livro',bg:'rgba(201,169,110,0.15)',tc:'#c9a96e'},
+};
+const TPRAZO = {
+  urgente:{label:'Urgente',bar:'#d95b5b',bg:'rgba(217,91,91,0.15)',tc:'#d95b5b'},
+  semana:{label:'Esta semana',bar:'#d4874a',bg:'rgba(212,135,74,0.15)',tc:'#d4874a'},
+  mes:{label:'Este mês',bar:'#5b8fd9',bg:'rgba(91,143,217,0.15)',tc:'#5b8fd9'},
+  quando_der:{label:'Quando der',bar:'#5a5855',bg:'rgba(90,88,85,0.15)',tc:'#9b9890'},
+};
+const TCAT = {
+  pets:{label:'Pets',bg:'rgba(106,171,122,0.15)',tc:'#6aab7a'},
+  veiculo:{label:'Veículo',bg:'rgba(155,127,212,0.15)',tc:'#9b7fd4'},
+  casa:{label:'Casa',bg:'rgba(91,143,217,0.15)',tc:'#5b8fd9'},
+  familia:{label:'Família',bg:'rgba(212,127,155,0.15)',tc:'#d47f9b'},
+  vender:{label:'Vender',bg:'rgba(201,169,110,0.15)',tc:'#c9a96e'},
+  tech:{label:'Tech',bg:'rgba(90,88,85,0.15)',tc:'#9b9890'},
+};
+
+// ========================
+// RENDER COMPRAS
+// ========================
+function renderCompras(){
+  const total=compras.length, done=compras.filter(x=>x.done).length;
+  const nec=compras.filter(x=>x.prio==='necessidade').length;
+  document.getElementById('compras-stats').innerHTML=`
+    <div class="stat"><div class="stat-val">${total}</div><div class="stat-lbl">Total</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--red)">${nec}</div><div class="stat-lbl">Necessidades</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">${done}</div><div class="stat-lbl">Comprados</div></div>
+    <div class="stat"><div class="stat-val">${total-done}</div><div class="stat-lbl">Pendentes</div></div>`;
+  const byP={necessidade:[],importante:[],desejo:[]};
+  compras.forEach(x=>byP[x.prio].push(x));
+  let html='';
+  ['necessidade','importante','desejo'].forEach(p=>{
+    const g=byP[p]; if(!g.length)return;
+    const pr=CPRIO[p];
+    html+=`<div class="slabel">${pr.label} (${g.filter(x=>!x.done).length} pendentes)</div>`;
+    g.forEach(it=>{
+      const ct=CCAT[it.cat]||{label:it.cat,bg:'rgba(90,88,85,0.15)',tc:'#9b9890'};
+      html+=`<div class="item${it.done?' done':''}">
+        <input type="checkbox" class="item-check" ${it.done?'checked':''} onchange="toggleC(${it.id})">
+        <div class="item-body">
+          <div class="item-name">${it.name}</div>
+          <div class="item-tags">
+            <span class="tag" style="background:${pr.bg};color:${pr.tc}">${pr.label}</span>
+            <span class="tag" style="background:${ct.bg};color:${ct.tc}">${ct.label}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('compras-list').innerHTML=html;
+  updateOverview();
+}
+
+function toggleC(id){ const i=compras.findIndex(x=>x.id===id); compras[i].done=!compras[i].done; save('julio_compras',compras); renderCompras(); }
+function addCompra(){
+  const inp=document.getElementById('c-inp');
+  const text=inp.value.trim(); if(!text)return;
+  const newId=Date.now();
+  compras.unshift({name:text,prio:document.getElementById('c-prio').value,cat:document.getElementById('c-cat').value,done:false,id:newId});
+  save('julio_compras',compras); inp.value=''; renderCompras();
+}
+
+// ========================
+// RENDER TAREFAS
+// ========================
+function renderTarefas(){
+  const total=tarefas.length, done=tarefas.filter(x=>x.done).length;
+  const urg=tarefas.filter(x=>x.prazo==='urgente'&&!x.done).length;
+  document.getElementById('tarefas-stats').innerHTML=`
+    <div class="stat"><div class="stat-val">${total-done}</div><div class="stat-lbl">Pendentes</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--red)">${urg}</div><div class="stat-lbl">Urgentes</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">${done}</div><div class="stat-lbl">Feitas</div></div>
+    <div class="stat"><div class="stat-val">${total}</div><div class="stat-lbl">Total</div></div>`;
+  const byP={urgente:[],semana:[],mes:[],quando_der:[]};
+  tarefas.forEach(x=>byP[x.prazo].push(x));
+  let html='';
+  ['urgente','semana','mes','quando_der'].forEach(p=>{
+    const g=byP[p]; if(!g.length)return;
+    const pr=TPRAZO[p];
+    html+=`<div class="slabel">${pr.label} (${g.filter(x=>!x.done).length} pendentes)</div>`;
+    g.forEach(it=>{
+      const ct=TCAT[it.cat]||{label:it.cat,bg:'rgba(90,88,85,0.15)',tc:'#9b9890'};
+      html+=`<div class="item${it.done?' done':''}">
+        <input type="checkbox" class="item-check" ${it.done?'checked':''} onchange="toggleT(${it.id})">
+        <div class="item-body">
+          <div class="item-name">${it.name}</div>
+          ${it.obs?`<div class="item-obs">${it.obs}</div>`:''}
+          <div class="item-tags">
+            <span class="tag" style="background:${pr.bg};color:${pr.tc}">${pr.label}</span>
+            <span class="tag" style="background:${ct.bg};color:${ct.tc}">${ct.label}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('tarefas-list').innerHTML=html;
+  updateOverview();
+}
+
+function toggleT(id){ const i=tarefas.findIndex(x=>x.id===id); tarefas[i].done=!tarefas[i].done; save('julio_tarefas',tarefas); renderTarefas(); }
+function addTarefa(){
+  const inp=document.getElementById('t-inp');
+  const text=inp.value.trim(); if(!text)return;
+  const newId=Date.now();
+  tarefas.unshift({name:text,prazo:document.getElementById('t-prazo').value,cat:document.getElementById('t-cat').value,done:false,obs:'',id:newId});
+  save('julio_tarefas',tarefas); inp.value=''; renderTarefas();
+}
+
+// ========================
+// EMPREENDER
+// ========================
+function renderEmpreender(){
+  ['esp','est','prat'].forEach(id=>{
+    const el=document.getElementById('checks-'+id);
+    if(!el)return;
+    el.innerHTML=EMPREENDER_CHECKS[id].map((c,i)=>`
+      <div class="check-item${empDone[id+i]?' done':''}">
+        <input type="checkbox" class="item-check" ${empDone[id+i]?'checked':''} onchange="toggleEmp('${id}',${i})">
+        <div style="flex:1">
+          <div class="check-label">${c.label}</div>
+          <div class="check-sub">${c.sub}</div>
+        </div>
+      </div>`).join('');
+  });
+  updateOverview();
+}
+
+function toggleEmp(id,i){
+  empDone[id+i]=!empDone[id+i];
+  localStorage.setItem('julio_emp',JSON.stringify(empDone));
+  renderEmpreender();
+}
+
+function toggleFrente(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ========================
+// OVERVIEW
+// ========================
+const OV = [
+  {id:'compras',title:'Compras',icon:'🛒',tab:'compras',color:'var(--orange)'},
+  {id:'tarefas',title:'Tarefas domésticas',icon:'🏠',tab:'tarefas',color:'var(--purple)'},
+  {id:'empreender',title:'Empreendedorismo',icon:'🏪',tab:'empreender',color:'var(--green)'},
+  {id:'financas',title:'Finanças',icon:'💰',tab:'financas',color:'var(--red)'},
+];
+
+function updateOverview(){
+  const ovGrid=document.getElementById('ov-grid'); if(!ovGrid)return;
+  const empTotal=Object.keys(EMPREENDER_CHECKS).reduce((a,k)=>a+EMPREENDER_CHECKS[k].length,0);
+  const empDoneCount=Object.values(empDone).filter(Boolean).length;
+
+  const data={
+    compras:{total:compras.length,done:compras.filter(x=>x.done).length,urgLbl:`${compras.filter(x=>x.prio==='necessidade'&&!x.done).length} necessidades`},
+    tarefas:{total:tarefas.length,done:tarefas.filter(x=>x.done).length,urgLbl:`${tarefas.filter(x=>x.prazo==='urgente'&&!x.done).length} urgentes`},
+    empreender:{total:empTotal,done:empDoneCount,urgLbl:'Fase zero'},
+    financas:{total:4,done:0,urgLbl:'Renegociar Mercado Pago e Nubank'},
+  };
+
+  ovGrid.innerHTML=OV.map(ov=>{
+    const d=data[ov.id];
+    const pct=d.total?Math.round(d.done/d.total*100):0;
+    return `<div class="ov-card" onclick="showTab('${ov.tab}')">
+      <div class="ov-icon" style="background:rgba(255,255,255,0.05);font-size:22px">${ov.icon}</div>
+      <div style="flex:1">
+        <div class="ov-title">${ov.title}</div>
+        <div class="ov-sub">${ov.urgLbl}</div>
+        <div class="ov-prog">
+          <div class="ov-prog-bar"><div class="ov-prog-fill" style="width:${pct}%;background:${ov.color}"></div></div>
+          <div class="ov-prog-lbl">${d.done}/${d.total} concluídos</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ========================
+// NAV
+// ========================
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.getAttribute('onclick')===`showTab('${id}')`) t.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+// ========================
+// DATE
+// ========================
+const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const now=new Date();
+document.getElementById('nav-date').textContent=`${dias[now.getDay()]}, ${now.getDate()} ${meses[now.getMonth()]}`;
+
+// ========================
+// INIT
+// ========================
+renderCompras();
+renderTarefas();
+renderEmpreender();
+updateOverview();
+</script>
+</body>
+</html>
