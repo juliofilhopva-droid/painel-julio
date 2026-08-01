@@ -1,0 +1,14 @@
+{
+  "name": "whatsapp-financeiro",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  }
+}
